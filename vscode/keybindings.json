@@ -79,7 +79,7 @@
     "key": "space t",
     "command": "workbench.action.terminal.focus",
     "when": "editorTextFocus && neovim.mode == 'normal'",
-    "args": "t",
-  },
+    "args": "t"
+  }
 ]
 
