@@ -71,14 +71,15 @@
     "when": "terminalFocus",
   },
   {
-    "key": "escape",
-    "command":"editor.action.commentLine",
-    "when": "terminalFocus",
+    "key": "space c",
+    "command": "editor.action.commentLine",
+    "when": "editorTextFocus && neovim.mode == 'normal'",
   },
   {
-    "key": "space c",
-    "command":"editor.action.commentLine",
+    "key": "space t",
+    "command": "workbench.action.terminal.focus",
     "when": "editorTextFocus && neovim.mode == 'normal'",
+    "args": "t",
   },
 ]
 
