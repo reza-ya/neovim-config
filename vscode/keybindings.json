@@ -36,9 +36,9 @@
     "when": "editorTextFocus && neovim.mode == 'normal'",
   },
   {
-    "key": "ctrl+i",
-    "command": "workbench.action.navigateForward",
     "when": "editorTextFocus && neovim.mode == 'normal'",
+    "command": "workbench.action.navigateForward",
+    "key": "ctrl+i",
   },
   {
     "key": "tab",
@@ -73,13 +73,22 @@
   {
     "key": "space c",
     "command": "editor.action.commentLine",
-    "when": "editorTextFocus && neovim.mode == 'normal'",
+    "when": "editorTextFocus && (neovim.mode == 'normal' || neovim.mode == 'visual')",
   },
   {
-    "key": "space t",
+    "when": "editorTextFocus && neovim.mode == 'visual'",
+    "command": "editor.action.moveLinesDownAction",
+    "key": "shift+j",
+  },
+  {
+    "key": "shift+k",
+    "command": "editor.action.moveLinesUpAction",
+    "when": "editorTextFocus && neovim.mode == 'visual'",
+  },
+  {
+    "key": "space t t",
     "command": "workbench.action.terminal.focus",
     "when": "editorTextFocus && neovim.mode == 'normal'",
-    "args": "t"
-  }
+  },
 ]
 
