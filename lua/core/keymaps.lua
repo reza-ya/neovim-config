@@ -38,3 +38,27 @@ map('n', 'S', '"_S', { desc = "Substitute line without yanking" })
 -- Visual mode
 map('v', 'd', '"_d', { desc = "Delete selection without yanking" })
 map('v', 'p', '"_dP', { desc = "Paste over selection without losing current pasteboard" })
+
+map("n", "<leader>tt", "<cmd>botright split | terminal<CR>", {
+    desc = "Open terminal",
+})
+-- Leader
+vim.g.mapleader = " "
+-- Space + E → Sidebar
+vim.keymap.set("n", "<leader>e", function()
+    vim.fn.VSCodeNotify("workbench.action.focusSideBar")
+end, {
+    desc = "Focus sidebar",
+})
+
+-- Space + T + T → Terminal
+vim.keymap.set("n", "<leader>tt", function()
+    vim.fn.VSCodeNotify("workbench.action.terminal.focus")
+end, {
+    desc = "Focus terminal",
+})
+
+-- Space + C → Toggle comment
+vim.keymap.set("n", "<leader>c", function()
+    vim.fn.VSCodeNotify("editor.action.commentLine")
+end, { desc = "Toggle Comment" })
