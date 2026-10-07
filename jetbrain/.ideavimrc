@@ -1,70 +1,336 @@
 " ============================================================================
-"  IDEA VIM CONFIGURATION
-"  Purpose: Enhance productivity inside JetBrains Rider with Vim keybindings
-"  Author: Erfan Eslami
+" .ideavimrc — Neovim-style config for JetBrains Rider (IdeaVim)
+" Place at: ~/.ideavimrc   (Windows: %USERPROFILE%\.ideavimrc)
+" Reload without restarting:  :source ~/.ideavimrc
+" Find an action ID:          :actionlist <pattern>   or   :action <Tab>
 " ============================================================================
 
-
-" ============================================================================
-" 🧩 BASIC SETTINGS
-" ============================================================================
-
-set scrolloff=10                " Keep cursor 10 lines from top/bottom edge
-set number relativenumber       " Show line numbers (absolute + relative)
-set showmode                    " Display current mode
-set showcmd                     " Show incomplete command in statusline
-set smartcase                   " Smart case-insensitive searching
-set incsearch                   " Show search results while typing
-set hlsearch                    " Highlight search matches
-set functiontextobj             " Enable function text objects
-set visualbell                  " Visual bell instead of audible beep
-
-" Use system clipboard
-set clipboard+=unnamed
-
-" Enable multiple cursors
-set multiple-cursors
-
-" Define leader key (spacebar)
+" ---------------------------------------------------------------------------
+" Leader
+" ---------------------------------------------------------------------------
 let mapleader = " "
+let maplocalleader = ","
 
+" ---------------------------------------------------------------------------
+" Options (Neovim defaults / common init.lua settings)
+" ---------------------------------------------------------------------------
+set number
+set relativenumber
+set scrolloff=8
+set sidescrolloff=8
+set incsearch
+set hlsearch
+set ignorecase
+set smartcase
+set wrapscan
+set showmode
+set showcmd
+set history=1000
+set clipboard+=unnamedplus     " use system clipboard
+set visualbell
+set noerrorbells
+set timeoutlen=500
 
-" ============================================================================
-" 🔌 PLUGIN SETTINGS
-" ============================================================================
+" IdeaVim-specific
+set ideajoin                   " smart J (join lines) like the IDE
+set idearefactormode=keep      " keep visual/normal mode after refactors
+set ideastatusicon=gray
+set idearefactormode=select
 
-" Multiple cursors
-nmap <C-n> <Plug>NextWholeOccurrence
-xmap <C-n> <Plug>NextWholeOccurrence
-nmap g<C-n> <Plug>NextOccurrence
-xmap g<C-n> <Plug>NextOccurrence
-xmap <C-x> <Plug>SkipOccurrence
-xmap <C-p> <Plug>RemoveOccurrence
+" ---------------------------------------------------------------------------
+" Plugins (bundled with IdeaVim — no install needed)
+" ---------------------------------------------------------------------------
+set surround                   " ys, cs, ds, S       (vim-surround)
+set commentary                 " gcc, gc{motion}     (vim-commentary)
+set highlightedyank            " flash on yank
+set matchit                    " % jumps between tags / keywords
+set argtextobj                 " aa / ia  (function arguments)
+set textobj-entire             " ae / ie  (entire buffer)
+set exchange                   " cx, cxx             (vim-exchange)
+set ReplaceWithRegister        " gr{motion} replace with register
+set vim-paragraph-motion       " { } skip lines with only whitespace
+set which-key                  " shows keymap popup after <leader> (needs notimeout)
+set notimeout
 
-" Surround, Yank highlighting, Sneak, NerdTree, and IdeaJoin support
-set surround
-set highlightedyank
-set sneak
-set nerdtree
-set ideajoin
+" ---------------------------------------------------------------------------
+" Let IdeaVim handle these Ctrl keys instead of the IDE (for window nav etc.)
+" ---------------------------------------------------------------------------
+sethandler <C-h> n-v:vim
+sethandler <C-j> n-v:vim
+sethandler <C-l> n-v:vim
+sethandler <C-d> n-v:vim
+sethandler <C-u> n-v:vim
+sethandler <C-o> n-v:vim
+sethandler <C-i> n-v:vim
+sethandler <C-w> n-v:vim
+sethandler <C-r> n-v:vim
+sethandler <C-\> a:ide
 
+" ---------------------------------------------------------------------------
+" General (Neovim / Kickstart / LazyVim conventions)
+" ---------------------------------------------------------------------------
+" Escape alternatives
+inoremap jk <Esc>
+inoremap jj <Esc>
 
-" ============================================================================
-" 🎹 CORE KEY MAPPINGS
-" ============================================================================
+" Clear search highlight
+nnoremap <Esc> :nohlsearch<CR>
 
-" ----- Basic movement and indentation -----
-vnoremap < <gv                 " Re-select after indent left
-vnoremap > >gv                 " Re-select after indent right
-nnoremap qj @q                 " Execute macro in 'q' register
+" Save / quit
+nnoremap <leader>w  :w<CR>
+nnoremap <leader>qq :qa<CR>
+nnoremap <leader>q  :action CloseContent<CR>
+nnoremap <C-s>      :w<CR>
+inoremap <C-s>      <Esc>:w<CR>
 
-" ----- Tab navigation -----
-nnoremap <A-n> :tabnext<CR>
-nnoremap <A-p> :tabprev<CR>
+" Better up/down on wrapped lines
+nnoremap j gj
+nnoremap k gk
 
-" ----- Moving lines -----
-vmap <S-J> <Action>(MoveLineDown)
-vmap <S-K> <Action>(MoveLineUp)
+" Keep cursor centered
+nnoremap <C-d> <C-d>zz
+nnoremap <C-u> <C-u>zz
+nnoremap n nzzzv
+nnoremap N Nzzzv
+
+" Keep Y consistent with D / C
+nnoremap Y y$
+
+" Don't clobber the register when pasting over a selection
+xnoremap p "_dP
+
+" Delete / change without yanking
+nnoremap <leader>d "_d
+vnoremap <leader>d "_d
+nnoremap x "_x
+
+" Better indenting (stay in visual mode)
+vnoremap < <gv
+vnoremap > >gv
+
+" Move lines (LazyVim: Alt-j / Alt-k, and J/K in visual)
+nnoremap <A-j> :action MoveLineDown<CR>
+nnoremap <A-k> :action MoveLineUp<CR>
+vnoremap J :m '>+1<CR>gv=gv
+vnoremap K :m '<-2<CR>gv=gv
+
+" Select all
+nnoremap <C-a> ggVG
+
+" ---------------------------------------------------------------------------
+" Windows / splits (Neovim: <C-w> family + <C-hjkl>)
+" ---------------------------------------------------------------------------
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-l> <C-w>l
+
+nnoremap <leader>-  :split<CR>
+nnoremap <leader>|  :vsplit<CR>
+nnoremap <leader>wd <C-w>c
+nnoremap <leader>wo <C-w>o
+nnoremap <leader>ww <C-w>w
+nnoremap <leader>w= <C-w>=
+nnoremap <leader>wm :action HideAllWindows<CR>
+nnoremap <leader>wu :action Unsplit<CR>
+
+" ---------------------------------------------------------------------------
+" Buffers / tabs (LazyVim: <S-h>/<S-l>, <leader>b*)
+" ---------------------------------------------------------------------------
+nnoremap <S-h>      :action PreviousTab<CR>
+nnoremap <S-l>      :action NextTab<CR>
+nnoremap [b         :action PreviousTab<CR>
+nnoremap ]b         :action NextTab<CR>
+nnoremap <leader>bd :action CloseContent<CR>
+nnoremap <leader>bo :action CloseAllEditorsButActive<CR>
+nnoremap <leader>bD :action CloseAllEditors<CR>
+nnoremap <leader>bp :action PinActiveEditorTab<CR>
+nnoremap <leader>`  :action Switcher<CR>
+nnoremap <leader>bb :action Switcher<CR>
+
+" ---------------------------------------------------------------------------
+" File explorer / sidebar  (Neovim: neo-tree / nvim-tree / NERDTree)
+" ---------------------------------------------------------------------------
+nnoremap <leader>e  :action ActivateProjectToolWindow<CR>
+nnoremap <leader>E  :action SelectInProjectView<CR>
+nnoremap \          :action ActivateProjectToolWindow<CR>
+nnoremap <leader>o  :action ActivateStructureToolWindow<CR>
+
+" ---------------------------------------------------------------------------
+" Terminal  (Neovim: <leader>tt / <C-\> / toggleterm)
+" ---------------------------------------------------------------------------
+nnoremap <leader>tt :action ActivateTerminalToolWindow<CR>
+nnoremap <C-\>      :action ActivateTerminalToolWindow<CR>
+nnoremap <leader>ft :action ActivateTerminalToolWindow<CR>
+nnoremap <leader>tn :action Terminal.OpenInTerminal<CR>
+
+" ---------------------------------------------------------------------------
+" Other tool windows (Neovim plugin equivalents)
+" ---------------------------------------------------------------------------
+nnoremap <leader>xx :action ActivateProblemsViewToolWindow<CR>    " trouble.nvim
+nnoremap <leader>xt :action ActivateTODOToolWindow<CR>            " todo-comments
+nnoremap <leader>xr :action ActivateRunToolWindow<CR>
+nnoremap <leader>xb :action ActivateBuildToolWindow<CR>
+nnoremap <leader>xs :action ActivateServicesToolWindow<CR>
+nnoremap <leader>xn :action ActivateNuGetToolWindow<CR>
+nnoremap <leader>xu :action ActivateUnitTestsToolWindow<CR>
+
+" ---------------------------------------------------------------------------
+" Find / search (Telescope / fzf-lua conventions)
+" ---------------------------------------------------------------------------
+nnoremap <leader><leader> :action GotoFile<CR>
+nnoremap <leader>ff :action GotoFile<CR>
+nnoremap <leader>fr :action RecentFiles<CR>
+nnoremap <leader>fg :action FindInPath<CR>
+nnoremap <leader>/  :action FindInPath<CR>
+nnoremap <leader>fw :action FindInPath<CR>
+nnoremap <leader>fs :action GotoSymbol<CR>
+nnoremap <leader>fc :action GotoClass<CR>
+nnoremap <leader>fa :action GotoAction<CR>
+nnoremap <leader>fh :action HelpTopics<CR>
+nnoremap <leader>fl :action RecentLocations<CR>
+nnoremap <leader>sa :action SearchEverywhere<CR>
+nnoremap <leader>:  :action GotoAction<CR>
+nnoremap <leader>ss :action FileStructurePopup<CR>
+nnoremap <leader>sr :action ReplaceInPath<CR>
+nnoremap <leader>sh :action HighlightUsagesInFile<CR>
+
+" Replace in current file
+nnoremap <leader>sR :action Replace<CR>
+
+" ---------------------------------------------------------------------------
+" LSP-style navigation (g-prefixed, same as nvim lsp defaults)
+" ---------------------------------------------------------------------------
+nnoremap gd         :action GotoDeclaration<CR>
+nnoremap gD         :action GotoTypeDeclaration<CR>
+nnoremap gI         :action GotoImplementation<CR>
+nnoremap gy         :action GotoTypeDeclaration<CR>
+nnoremap gR         :action FindUsages<CR>
+nnoremap gb         :action Back<CR>
+nnoremap gf         :action Forward<CR>
+nnoremap K          :action QuickJavaDoc<CR>
+
+" NOTE: gr is mapped by ReplaceWithRegister above; if you prefer Neovim's
+" `gr` = references, remove `set ReplaceWithRegister` and uncomment:
+" nnoremap gr :action FindUsages<CR>
+
+" Diagnostics
+nnoremap ]d         :action GotoNextError<CR>
+nnoremap [d         :action GotoPreviousError<CR>
+nnoremap ]e         :action GotoNextError<CR>
+nnoremap [e         :action GotoPreviousError<CR>
+nnoremap <leader>cd :action ShowErrorDescription<CR>
+
+" Next / previous method (treesitter-textobjects style)
+nnoremap ]m         :action MethodDown<CR>
+nnoremap [m         :action MethodUp<CR>
+
+" ---------------------------------------------------------------------------
+" Code actions (LazyVim <leader>c*)
+" ---------------------------------------------------------------------------
+nnoremap <leader>ca :action ShowIntentionActions<CR>
+vnoremap <leader>ca :action ShowIntentionActions<CR>
+nnoremap <leader>cr :action RenameElement<CR>
+nnoremap <leader>cf :action ReformatCode<CR>
+vnoremap <leader>cf :action ReformatCode<CR>
+nnoremap <leader>co :action OptimizeImports<CR>
+nnoremap <leader>cg :action Generate<CR>
+nnoremap <leader>cR :action Refactorings.QuickListPopupAction<CR>
+vnoremap <leader>cR :action Refactorings.QuickListPopupAction<CR>
+nnoremap <leader>cm :action ExtractMethod<CR>
+vnoremap <leader>cm :action ExtractMethod<CR>
+nnoremap <leader>cv :action IntroduceVariable<CR>
+vnoremap <leader>cv :action IntroduceVariable<CR>
+nnoremap <leader>cs :action SurroundWith<CR>
+vnoremap <leader>cs :action SurroundWith<CR>
+nnoremap <leader>cn :action NewElement<CR>
+
+" Rename (also on F2-style shortcut common in Neovim configs)
+nnoremap <leader>rn :action RenameElement<CR>
+
+" Folding
+nnoremap zc         :action CollapseRegion<CR>
+nnoremap zo         :action ExpandRegion<CR>
+nnoremap za         :action ExpandCollapseToggleAction<CR>
+nnoremap zR         :action ExpandAllRegions<CR>
+nnoremap zM         :action CollapseAllRegions<CR>
+
+" ---------------------------------------------------------------------------
+" Git (LazyVim <leader>g*, gitsigns hunks)
+" ---------------------------------------------------------------------------
+nnoremap <leader>gg :action ActivateCommitToolWindow<CR>
+nnoremap <leader>gG :action ActivateVersionControlToolWindow<CR>
+nnoremap <leader>gc :action CheckinProject<CR>
+nnoremap <leader>gb :action Annotate<CR>
+nnoremap <leader>gB :action Git.Branches<CR>
+nnoremap <leader>gh :action Vcs.ShowTabbedFileHistory<CR>
+nnoremap <leader>gd :action Compare.SameVersion<CR>
+nnoremap <leader>gp :action Vcs.UpdateProject<CR>
+nnoremap <leader>gP :action Vcs.Push<CR>
+nnoremap <leader>gr :action Vcs.RollbackChangedLines<CR>
+nnoremap <leader>gp :action VcsShowCurrentChangeMarker<CR>
+nnoremap ]h         :action VcsShowNextChangeMarker<CR>
+nnoremap [h         :action VcsShowPrevChangeMarker<CR>
+
+" ---------------------------------------------------------------------------
+" Run / Debug (nvim-dap conventions: <leader>d*)
+" ---------------------------------------------------------------------------
+nnoremap <leader>rr :action Run<CR>
+nnoremap <leader>rc :action ChooseRunConfiguration<CR>
+nnoremap <leader>rs :action Stop<CR>
+nnoremap <leader>rt :action RunClass<CR>
+nnoremap <leader>rT :action RerunTests<CR>
+nnoremap <leader>rf :action RerunFailedTests<CR>
+
+nnoremap <leader>dd :action Debug<CR>
+nnoremap <leader>db :action ToggleLineBreakpoint<CR>
+nnoremap <leader>dB :action AddConditionalBreakpoint<CR>
+nnoremap <leader>dv :action ViewBreakpoints<CR>
+nnoremap <leader>dc :action Resume<CR>
+nnoremap <leader>di :action StepInto<CR>
+nnoremap <leader>do :action StepOver<CR>
+nnoremap <leader>dO :action StepOut<CR>
+nnoremap <leader>dr :action RunToCursor<CR>
+nnoremap <leader>de :action EvaluateExpression<CR>
+vnoremap <leader>de :action EvaluateExpression<CR>
+nnoremap <leader>dt :action Stop<CR>
+nnoremap <leader>du :action ActivateDebugToolWindow<CR>
+
+" ---------------------------------------------------------------------------
+" Tests (neotest style: <leader>t*)
+" ---------------------------------------------------------------------------
+nnoremap <leader>tr :action RunContextGroup<CR>
+nnoremap <leader>td :action DebugClass<CR>
+nnoremap <leader>ts :action ActivateUnitTestsToolWindow<CR>
+
+" ---------------------------------------------------------------------------
+" Editing helpers
+" ---------------------------------------------------------------------------
+" Comments (commentary plugin already gives gcc / gc{motion}; also add <C-/>)
+nmap <leader>/c gcc
+vmap <leader>/c gc
+
+" Multiple cursors (like vim-visual-multi / multicursors.nvim)
+nnoremap <C-n>      :action SelectNextOccurrence<CR>
+xnoremap <C-n>      :action SelectNextOccurrence<CR>
+nnoremap <leader>mn :action SelectAllOccurrences<CR>
+xnoremap <leader>mn :action SelectAllOccurrences<CR>
+xnoremap <C-x>      :action UnselectPreviousOccurrence<CR>
+
+" Expand / shrink selection (treesitter incremental selection)
+nnoremap <CR>       :action EditorSelectWord<CR>
+xnoremap <CR>       :action EditorSelectWord<CR>
+xnoremap <BS>       :action EditorUnSelectWord<CR>
+
+" Jump list / changelist like Neovim
+nnoremap <C-o>      :action Back<CR>
+nnoremap <C-i>      :action Forward<CR>
+
+" Hop-style jump (requires IdeaVim-EasyMotion + AceJump plugins).
+" Uncomment after installing both:
+" set easymotion
+" nmap s <Plug>(easymotion-s)
+" nmap <leader>j <Plug>(easymotion-j)
+" nmap <leader>k <Plug>(easymotion-k)
 
 " ----- Delete without copying to clipboard -----
 nnoremap d "_d
@@ -74,115 +340,25 @@ nnoremap c "_c
 nnoremap C "_C
 nnoremap s "_s
 nnoremap S "_S
-vnoremap p "_dP              
+vnoremap p "_dP
+ 
+" ---------------------------------------------------------------------------
+" Misc
+" ---------------------------------------------------------------------------
+" Show/hide inlay hints (like :lua vim.lsp.inlay_hint.enable())
+nnoremap <leader>uh :action ToggleInlayHintsGlobally<CR>
+" Toggle line wrap
+nnoremap <leader>uw :action EditorToggleUseSoftWraps<CR>
+" Toggle relative numbers
+nnoremap <leader>ur :set relativenumber!<CR>
 
-" Prevent overwriting default register when pasting
-
-
-" ============================================================================
-" 🚀 LEADER COMMANDS
-" ============================================================================
-
-" ----- Comments -----
-map <leader>c <action>(CommentByLineComment)
-
-" ----- Navigation / Motion -----
-map <leader>j <Plug>(easymotion-s)
-map <leader>x :NERDTreeToggle<CR>
-
-" ----- Code folding -----
-map <leader>zc :action CollapseAllRegions<CR>
-map <leader>zo :action ExpandAllRegions<CR>
-
-" ----- Window splits -----
-map <leader>wv <Action>(SplitVertically)
-map <leader>ws <Action>(SplitHorizontally)
-map <leader>wu <Action>(Unsplit)
-map <leader>wm <Action>(MoveEditorToOppositeTabGroup)
-
-" ----- Display options -----
-map <leader>dd <action>(ToggleDistractionFreeMode)
-map <leader>dz <action>(ToggleZenMode)
-map <leader>df <action>(ToggleFullScreen)
-
-" ----- Refactoring -----
-map <leader>rn <Action>(RenameElement)
-map <leader>rm <Action>(ExtractMethod)
-map <leader>rv <Action>(IntroduceVariable)
-map <leader>rf <Action>(IntroduceField)
-map <leader>rs <Action>(ChangeSignature)
-map <leader>rr <Action>(Refactorings.QuickListPopupAction)
-
-" ----- Code navigation -----
-nmap <leader>gd <Action>(GotoDeclaration)
-nmap <leader>gy <Action>(GotoTypeDeclaration)
-nmap <leader>gi <Action>(GotoImplementation)
-nmap <leader>gu <Action>(ShowUsages)
-nmap <leader>gt <Action>(GotoTest)
-nmap <C-o> <Action>(Back)
-nmap <C-i> <Action>(Forward)
-
-" ----- Find & search -----
-map <leader>ff <action>(GotoFile)
-map <leader>fr <action>(RecentFiles)
-map <leader>fc <action>(GotoClass)
-map <leader>fl <action>(RecentLocations)
-map <leader>fs <action>(NewScratchFile)
-map <leader>fa <Action>(SearchEverywhere)
-nnoremap <leader>/ :action Find<CR>
-
-" ----- Git commands -----
-map <leader>gc <Action>(CheckinProject)
-map <leader>gs <Action>(ActivateVersionControlToolWindow)
-map <leader>gb <Action>(Git.Branches)
-
-" ----- Error navigation -----
-nnoremap ]e :action GotoNextError<CR>
-nnoremap [e :action GotoPreviousError<CR>
-nnoremap <leader>ef :action GotoNextError<CR>
-nnoremap <leader>ed :action ShowErrorDescription<CR>
-nnoremap <leader>ca :action ShowIntentionActions<CR>
-
-" ----- Window & tab management -----
-map <leader>q <action>(CloseContent)
-map <leader>qa <action>(CloseAllEditors)
-nnoremap <leader>xf :NERDTreeFind<CR>
-nnoremap <leader>ct <Action>(ActivateEditorComponent)
-nnoremap <leader>rp "_ddP
-nnoremap <leader>n :action NewElement<CR>
-
-" ----- Sidebar resizing -----
-nnoremap <leader>w+ :action ResizeToolWindowRight<CR>
-nnoremap <leader>w- :action ResizeToolWindowLeft<CR>
-
-" ----- Usages & documentation -----
-nnoremap <leader>fu :action FindUsages<CR>
-nnoremap <leader>fs :action FindUsagesInFile<CR>
-nnoremap <leader>su :action ShowUsages<CR>
-nnoremap <leader>hu :action HighlightUsagesInFile<CR>
-nnoremap K :action QuickJavaDoc<CR>
-nnoremap <leader>k :action QuickImplementations<CR>
-nnoremap <leader>K :action QuickTypeDefinition<CR>
-nnoremap <C-p> :action ParameterInfo<CR>
-
+" Open settings (like :e $MYVIMRC)
+nnoremap <leader>vs :action ShowSettings<CR>
+nnoremap <leader>vr :source ~/.ideavimrc<CR>
+nnoremap <leader>ve :e ~/.ideavimrc<CR>
 " ----- Code formatting -----
 map <leader>f :action ReformatCode<CR>
 
-" ----- Clipboard -----
-nnoremap <leader>v :action PasteMultiple<CR>
-nnoremap <leader>p :action PasteMultiple<CR>
 
-
-" ============================================================================
-" 🔍 ENHANCED SEARCH EXPERIENCE
-" ============================================================================
-
-set incsearch
-set hlsearch
-set ignorecase
-set smartcase
-
-
-" ============================================================================
-" ✅ END OF CONFIG
-" ============================================================================
+map <leader>zc :action CollapseAllRegions<CR>
+map <leader>zo :action ExpandAllRegions<CR>
