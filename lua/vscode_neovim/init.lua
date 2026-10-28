@@ -5,6 +5,9 @@ function M.setup()
         return function() require("vscode").action(name) end
     end
     local map = vim.keymap.set
+    map("n", "<S-h>", action("workbench.action.previousEditor"), { desc = "Previous file tab" })
+    map("n", "<S-l>", action("workbench.action.nextEditor"), { desc = "Next file tab" })
+    map("n", "<leader>bd", action("workbench.action.closeActiveEditor"), { desc = "Close file" })
     for key, direction in pairs({ h = "Left", l = "Right", j = "Down", k = "Up" }) do
         map({ "n", "i" }, "<C-" .. key .. ">", action("workbench.action.navigate" .. direction),
             { desc = "Focus " .. direction:lower() })
@@ -18,6 +21,7 @@ function M.setup()
     map("n", "<leader>fp", action("workbench.action.showCommands"), { desc = "Command palette" })
     map("n", "<leader>tt", action("workbench.action.terminal.toggleTerminal"), { desc = "Toggle terminal" })
     map("n", "<leader>fe", action("workbench.view.explorer"), { desc = "Focus Explorer" })
+    map("n", "<leader>e", action("workbench.action.toggleSidebarVisibility"), { desc = "Toggle sidebar" })
     map("n", "<leader>cf", action("editor.action.formatDocument"), { desc = "Format document" })
 end
 

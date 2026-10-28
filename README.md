@@ -60,12 +60,13 @@ Explorer opens on the left for a normal single-file/directory launch. File tabs 
 | --- | --- |
 | Ctrl-h / Ctrl-l | Focus left / right |
 | Ctrl-j / Ctrl-k | Focus down / up |
-| Space fe | Toggle Explorer |
+| Space e / Space fe | Toggle Explorer |
 | Space fr | Reveal current file in Explorer |
 | Space tt | Toggle the most recent terminal/task pane |
 | Space tn | Open/reuse the interactive PowerShell terminal |
 | Escape Escape | Leave terminal input mode |
 | Shift-h / Shift-l | Previous / next file tab |
+| Space bd | Close current file and switch to another file, preserving the editor pane |
 | Space w / Space q | Save / quit the current window |
 | jk | Leave Insert mode |
 
@@ -88,7 +89,7 @@ The terminal uses Windows PowerShell, so it does not depend on a private Codex r
 | K / Space ks | Hover / signature help |
 | Space rn / Space ca | Rename / code action |
 | [d / ]d | Previous / next diagnostic |
-| Space e / Space dl | Line diagnostics / diagnostic list |
+| Space de / Space dl | Line diagnostics / diagnostic list |
 | Space f / Space cf | Format buffer or visual selection |
 | Ctrl-Space | Request completion |
 | Enter | Accept completion |

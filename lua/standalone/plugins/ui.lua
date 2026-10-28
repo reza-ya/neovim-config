@@ -42,6 +42,8 @@ return {
                 show_buffer_icons = false,
                 show_close_icon = false,
                 buffer_close_icon = "x",
+                close_command = function(buf) require("standalone.buffers").close(buf) end,
+                right_mouse_command = function(buf) require("standalone.buffers").close(buf) end,
                 modified_icon = "*",
                 left_trunc_marker = "<",
                 right_trunc_marker = ">",

@@ -32,6 +32,7 @@ function M.setup()
         vim.opt.shellredir = "2>&1 | Out-File -Encoding UTF8 %s; exit $LastExitCode"
     end
     require("standalone.navigation").setup()
+    require("standalone.buffers").setup()
     require("standalone.terminal").setup()
     require("standalone.tasks").setup()
 end

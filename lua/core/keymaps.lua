@@ -10,3 +10,5 @@ for _, key in ipairs({ "d", "D", "c", "C", "s", "S" }) do
 end
 map("x", "d", '"_d', { desc = "Delete selection without yanking" })
 map("x", "p", '"_dP', { desc = "Paste without replacing clipboard" })
+
+

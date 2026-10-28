@@ -23,6 +23,7 @@ return {
             end,
         })
         vim.keymap.set("n", "<leader>fe", api.tree.toggle, { desc = "Toggle Explorer" })
+        vim.keymap.set("n", "<leader>e", api.tree.toggle, { desc = "Toggle Explorer" })
         vim.keymap.set("n", "<leader>fr", function() api.tree.find_file({ open = true, focus = true }) end,
             { desc = "Reveal current file" })
         vim.api.nvim_create_autocmd("VimEnter", {

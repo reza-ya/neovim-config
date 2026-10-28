@@ -38,7 +38,7 @@ function M.setup()
             map("<leader>ca", vim.lsp.buf.code_action, "Code action")
             map("[d", function() vim.diagnostic.jump({ count = -1, float = true }) end, "Previous diagnostic")
             map("]d", function() vim.diagnostic.jump({ count = 1, float = true }) end, "Next diagnostic")
-            map("<leader>e", vim.diagnostic.open_float, "Line diagnostics")
+            map("<leader>de", vim.diagnostic.open_float, "Line diagnostics")
             map("<leader>dl", vim.diagnostic.setloclist, "Diagnostic list")
         end,
     })
