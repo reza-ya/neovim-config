@@ -1,47 +1,33 @@
--- Bootstrap lazy.nvim
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
-  local lazyrepo = "https://github.com/folke/lazy.nvim.git"
-  local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
-  if vim.v.shell_error ~= 0 then
-    vim.api.nvim_echo({
-      { "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-      { out, "WarningMsg" },
-      { "\nPress any key to exit..." },
-    }, true, {})
-    vim.fn.getchar()
-    os.exit(1)
-  end
-end
+local M = {}
 
-vim.opt.rtp:prepend(lazypath)
-if vim.g.vscode then
-    -- VS Code specific settings
-    -- Only load "logic" plugins like nvim-surround or nvim-autopairs
+function M.setup()
+    local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+    if not vim.uv.fs_stat(lazypath) then
+        local output = vim.fn.system({
+            "git", "clone", "--filter=blob:none", "--branch=stable",
+            "https://github.com/folke/lazy.nvim.git", lazypath,
+        })
+        if vim.v.shell_error ~= 0 then
+            error("Could not install lazy.nvim:\n" .. output)
+        end
+    end
+    vim.opt.rtp:prepend(lazypath)
+
     require("lazy").setup({
-      spec = {
-        { "windwp/nvim-autopairs", config = true },
-        { "kylechui/nvim-surround", config = true },
-        -- DO NOT load Telescope, Lualine, or Treesitter here
-      }
+        spec = { { import = "core.plugins" }, { import = "standalone.plugins" } },
+        -- Retain disabled plugins in the manifest so Lazy clean/sync in VS Code
+        -- cannot remove the standalone installation. Their code is never loaded.
+        defaults = {
+            cond = function(plugin)
+                return not vim.g.vscode or vim.tbl_contains({ "lazy.nvim", "nvim-autopairs", "nvim-surround" }, plugin.name)
+            end,
+        },
+        lockfile = vim.fn.stdpath("config") .. "/lazy-lock.json",
+        change_detection = { notify = false },
+        checker = { enabled = false },
+        ui = { border = "rounded" },
+        headless = { process = false, task = false, log = true, colors = false },
     })
-    
-    -- Custom VS Code Keybindings
-    vim.keymap.set('n', '<Leader>f', "<Cmd>call VSCodeNotify('workbench.action.quickOpen')<CR>")
-    vim.g.mapleader = " "
-
-    -- Map <leader>ff to VS Code Quick Open (Search Files)
-    vim.keymap.set('n', '<leader>ff', function()
-        require('vscode').action('workbench.action.quickOpen')
-    end)
-
-    -- Optional: Map <leader>fw to search TEXT across files (Grep)
-    vim.keymap.set('n', '<leader>fw', function()
-        require('vscode').action('workbench.action.findInFiles')
-    end)
-else
-    -- Use imports (NOT require)
-require("lazy").setup({
-  { import = "plugins" },
-})
 end
+
+return M

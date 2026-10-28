@@ -1,7 +1,11 @@
--- Load core settings
+-- Shared editing conventions, followed by exactly one host configuration.
 require("core.options")
 require("core.keymaps")
-require("vscodekeymaps")
--- Load plugin manager and plugins
-require("config.lazy")
 
+if vim.g.vscode then
+    require("vscode_neovim").setup()
+else
+    require("standalone").setup()
+end
+
+require("config.lazy").setup()
