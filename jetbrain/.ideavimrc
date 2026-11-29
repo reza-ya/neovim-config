@@ -1,3 +1,4 @@
+
 " ============================================================================
 " .ideavimrc — Neovim-style config for JetBrains Rider (IdeaVim)
 " Place at: ~/.ideavimrc   (Windows: %USERPROFILE%\.ideavimrc)
@@ -14,6 +15,7 @@ let maplocalleader = ","
 " ---------------------------------------------------------------------------
 " Options (Neovim defaults / common init.lua settings)
 " ---------------------------------------------------------------------------
+set VimEverywhere
 set number
 set relativenumber
 set scrolloff=8
@@ -55,9 +57,6 @@ set notimeout
 " ---------------------------------------------------------------------------
 " Let IdeaVim handle these Ctrl keys instead of the IDE (for window nav etc.)
 " ---------------------------------------------------------------------------
-sethandler <C-h> n-v:vim
-sethandler <C-j> n-v:vim
-sethandler <C-l> n-v:vim
 sethandler <C-d> n-v:vim
 sethandler <C-u> n-v:vim
 sethandler <C-o> n-v:vim
@@ -83,6 +82,11 @@ nnoremap <leader>q  :action CloseContent<CR>
 nnoremap <C-s>      :w<CR>
 inoremap <C-s>      <Esc>:w<CR>
 
+
+nnoremap <leader>p :put<CR>
+
+nnoremap <leader>o o<Esc>
+nnoremap <leader>O O<Esc>
 " Better up/down on wrapped lines
 nnoremap j gj
 nnoremap k gk
@@ -120,9 +124,6 @@ nnoremap <C-a> ggVG
 " ---------------------------------------------------------------------------
 " Windows / splits (Neovim: <C-w> family + <C-hjkl>)
 " ---------------------------------------------------------------------------
-nnoremap <C-h> <C-w>h
-nnoremap <C-j> <C-w>j
-nnoremap <C-l> <C-w>l
 
 nnoremap <leader>-  :split<CR>
 nnoremap <leader>|  :vsplit<CR>
@@ -136,8 +137,6 @@ nnoremap <leader>wu :action Unsplit<CR>
 " ---------------------------------------------------------------------------
 " Buffers / tabs (LazyVim: <S-h>/<S-l>, <leader>b*)
 " ---------------------------------------------------------------------------
-nnoremap <S-h>      :action PreviousTab<CR>
-nnoremap <S-l>      :action NextTab<CR>
 nnoremap [b         :action PreviousTab<CR>
 nnoremap ]b         :action NextTab<CR>
 nnoremap <leader>bd :action CloseContent<CR>
@@ -153,7 +152,6 @@ nnoremap <leader>bb :action Switcher<CR>
 nnoremap <leader>e  :action ActivateProjectToolWindow<CR>
 nnoremap <leader>E  :action SelectInProjectView<CR>
 nnoremap \          :action ActivateProjectToolWindow<CR>
-nnoremap <leader>o  :action ActivateStructureToolWindow<CR>
 
 " ---------------------------------------------------------------------------
 " Terminal  (Neovim: <leader>tt / <C-\> / toggleterm)
@@ -324,6 +322,7 @@ xnoremap <BS>       :action EditorUnSelectWord<CR>
 " Jump list / changelist like Neovim
 nnoremap <C-o>      :action Back<CR>
 nnoremap <C-i>      :action Forward<CR>
+nnoremap <S-q> :q<CR>
 
 " Hop-style jump (requires IdeaVim-EasyMotion + AceJump plugins).
 " Uncomment after installing both:
@@ -362,3 +361,20 @@ map <leader>f :action ReformatCode<CR>
 
 map <leader>zc :action CollapseAllRegions<CR>
 map <leader>zo :action ExpandAllRegions<CR>
+
+" Matching Neovim's Project-left / editor-right / terminal-bottom workspace.
+" Action mappings use map (not noremap), as required by IdeaVim.
+sethandler <C-h> a:ide
+sethandler <C-j> a:ide
+sethandler <C-k> a:ide
+sethandler <C-l> a:ide
+nmap <C-h> <Action>(ActivateProjectToolWindow)
+nmap <C-j> <Action>(ActivateTerminalToolWindow)
+nmap <C-k> <Action>(FocusEditor)
+nmap <C-l> <Action>(FocusEditor)
+imap <C-h> <Action>(ActivateProjectToolWindow)
+imap <C-j> <Action>(ActivateTerminalToolWindow)
+imap <C-k> <Action>(FocusEditor)
+imap <C-l> <Action>(FocusEditor)
+nmap <S-h> <Action>(PreviousTab)
+nmap <S-l> <Action>(NextTab)
