@@ -1,4 +1,3 @@
-
 " ============================================================================
 " .ideavimrc — Neovim-style config for JetBrains Rider (IdeaVim)
 " Place at: ~/.ideavimrc   (Windows: %USERPROFILE%\.ideavimrc)
@@ -16,6 +15,7 @@ let maplocalleader = ","
 " Options (Neovim defaults / common init.lua settings)
 " ---------------------------------------------------------------------------
 set VimEverywhere
+set commentary
 set number
 set relativenumber
 set scrolloff=8
@@ -68,10 +68,6 @@ sethandler <C-\> a:ide
 " ---------------------------------------------------------------------------
 " General (Neovim / Kickstart / LazyVim conventions)
 " ---------------------------------------------------------------------------
-" Escape alternatives
-inoremap jk <Esc>
-inoremap jj <Esc>
-
 " Clear search highlight
 nnoremap <Esc> :nohlsearch<CR>
 
